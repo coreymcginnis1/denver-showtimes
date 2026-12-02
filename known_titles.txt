@@ -12,6 +12,7 @@
 [REC]³: Genesis
 A Beautiful Mind
 A Christmas Story
+A Little Dream of Me
 A Minecraft Movie
 A New Leaf
 A Prayer for the Dying
@@ -31,6 +32,7 @@ Akira
 Akira (Dubbed) in 4K
 Akira (Subtitled) in 4K
 Akira 4K Re-Release
+Alias Rukmini
 Alice in Wonderland –Dive in Wonderland–
 Alien
 Aliens
@@ -107,6 +109,7 @@ Blade Runner 2049
 Blade Runner: The
 Bleach: Thousand-Year Blood War - The Calamity
 Blow Out
+Blue Ruin
 Blue Velvet
 Boogie Nights
 Boorman and the Devil
@@ -268,6 +271,7 @@ Dune: Part Two Reissue
 E.T. the Extra-Terrestrial
 E.T. The Extra-Terrestrial
 Ebenezer
+Eetha
 Eight Crazy Nights
 Election
 Elf
@@ -278,6 +282,7 @@ ENE Repeat
 Ernest Saves Christmas
 Ernie & Emma
 Error_MovieTitle_Unknown
+Eternal Return
 Evangelion: Death (True)2 & Rebirth (Evangelion 30th Movie Fest)
 Evangelion: Death (True)² & Rebirth (Evangelion 30th Movie Fest)
 Event Horizon
@@ -322,8 +327,8 @@ Ghost Dog: The Way of the Samurai
 Ghost in the Cell
 Ghost in the Shell
 Ghost in the Shell (Dubbed)
-Ghost in the Shell (SUBTITLED)
 Ghost in the Shell (Subtitled)
+Ghost in the Shell (SUBTITLED)
 Ghost in the Shell 30th Anniversary - 4K
 Ghost Soldier
 Ghost: 2 Big To Rig
@@ -335,8 +340,8 @@ Give It a Shot
 Give It Up
 Go Fish & American Psycho with Guinevere Turner in person!
 Goat
-God with Us
 God With Us
+God with Us
 Godzilla Minus Zero
 Godzilla Minus Zero - Godzilla Day Imax Early Access
 Godzilla vs. Mechagodzilla
@@ -349,8 +354,8 @@ Goodfellas
 Goosebumps
 Gotta Have Faith: George Michael Imax Early Access Event
 Gozu
-Grateful Dead Meet-Up at the Movies 2026
 Grateful Dead Meet-Up At The Movies 2026
+Grateful Dead Meet-Up at the Movies 2026
 Green Room
 Gremlins
 Gremlins 2: The New Batch
@@ -371,8 +376,8 @@ Harry Potter And The Chamber of Secrets
 Harry Potter and the Chamber of Secrets
 Harry Potter and the Deathly Hallows: Part 1
 Harry Potter and the Deathly Hallows: Part 2
-Harry Potter and the Goblet of Fire
 Harry Potter And The Goblet Of Fire
+Harry Potter and the Goblet of Fire
 Harry Potter And The Half Blood Prince
 Harry Potter and the Half-Blood Prince
 Harry Potter and the Order of the Phoenix
@@ -461,16 +466,17 @@ Jumanji: Open World
 Jurassic Park
 Ka Kaa Ki Kii..
 Katseye: Wild Hearts
-Katy Perry: The Lifetimes Tour - Live From Paris
 Katy Perry: The Lifetimes Tour - Live from Paris
+Katy Perry: The Lifetimes Tour - Live From Paris
 Ken Russell's The Devils
 Ken Russell’s The Devils
 Kika
 Killer of Sheep
 Kiss the Girls
-Klara and the Sun
 Klara and The Sun
+Klara and the Sun
 Klaus
+Krampus
 Kung Fu Soccer
 Kwaidan - New 4K Restoration
 La Bamba
@@ -542,6 +548,7 @@ Mountains on Stage – Winter Edition 2026
 Mouse
 MST3K: The RiffTrax Experiments - Sting of Death
 Muppet Treasure Island
+Murder Party
 Mutiny
 My Brother's Wedding
 My Neighbor Totoro
@@ -705,14 +712,15 @@ Showgirls
 Sia: Nostalgic For The Present
 Sight & Sound Presents: Joshua Live!
 Silent Night, Deadly Night
+Sindure Jatra
 Six: The Musical Live!
 Sketch
 Sleepy Hollow
 Smokin' Aces
 Snake Eyes
 Sonic the Hedgehog 2
-Sonic The Hedgehog 3
 Sonic the Hedgehog 3
+Sonic The Hedgehog 3
 Soul Patrol
 Southland Tales
 Spa Weekend
@@ -798,6 +806,7 @@ The Brink of War
 The Burning
 The Cabin in the Woods
 The Cable Guy
+The Caged
 The Cat in the Hat
 The Changeling + Star Trek: The Motion Picture - Director's Edition - 60th Anniversary Event
 The City on The Edge of Forever + Star Trek IV: The Voyage Home 60th Anniversary Event
@@ -823,8 +832,8 @@ The End Of Evangelion (Evangelion 30th Movie Fest)
 The End of Oak Street
 The Faculty
 The Fast and the Furious
-The Fast and the Furious:
 The Fast And The Furious:
+The Fast and the Furious:
 The Fast and the Furious: Tokyo Drift
 The Fifth Element
 The Fifth Element (2026 Event)
@@ -899,8 +908,8 @@ The Nightmare Before Christmas Re-Release
 The Nutty Professor:
 The Odyssey
 The Odyssey on Digital 4K
-The Only Living Pickpocket In New York
 The Only Living Pickpocket in New York
+The Only Living Pickpocket In New York
 The Outsiders: The Complete Novel
 The Passion of the Christ
 The Passion of the Christ (2026 Event)
@@ -921,8 +930,8 @@ The Shining
 The Sixty-Year Mission: How Star Trek Changed Television and the World
 The Skin I Live In
 The Social Reckoning
-The SpongeBob Movie: Search for SquarePants
 The Spongebob Movie: Search for Squarepants
+The SpongeBob Movie: Search for SquarePants
 The Stepford Wives
 The Stunt Driver
 The Substance
@@ -973,11 +982,12 @@ Tom and Jerry: The Forbidden Compass
 Tomorrow X Together World Tour 'ACT : Tomorrow'
 Tony
 Touch of Evil
-Toxic: A Fairy Tale for Grown-Ups
 Toxic: A Fairy Tale For Grown-ups
+Toxic: A Fairy Tale for Grown-Ups
 Toy Story 5
 Traces of Justice
 Trading Places
+Train
 Train to Busan - 10th Anniversary Remastered & Revived
 Tremors
 Trick 'R Treat
@@ -990,8 +1000,8 @@ Under the Skin
 Union County
 Unzipped
 Us
-V For Vendetta
 V for Vendetta
+V For Vendetta
 Vanilla Sky
 Verity
 Victorian Psycho
@@ -1000,6 +1010,7 @@ Violent Night 2
 Vishwanath & Sons
 Visitor Q
 Volver
+Vrushakarma
 Wallace & Gromit Classic Shorts
 Wallace & Gromit: The Classic Shorts
 Waterworld
@@ -1009,8 +1020,8 @@ Werwulf
 Wet Hot American Summer
 Wet Hot American Summer:
 Whalefall
-Wham! 10 Days In China
 Wham! 10 Days in China
+Wham! 10 Days In China
 What Have I Done to Deserve This?
 When Harry Met Sally...
 Where is the Friend's House?
@@ -1020,8 +1031,8 @@ Wild at Heart
 Wild At Heart - Unrated
 Wild Horse Nine
 Wildwood
-Willy Wonka & the Chocolate Factory
 Willy Wonka & The Chocolate Factory
+Willy Wonka & the Chocolate Factory
 Winchester '73
 Women on the Verge of a Nervous Breakdown
 Wto/99

@@ -44,6 +44,7 @@ Always Lalisa
 AMC Scream Unseen: August 17
 AMC Scream Unseen: August 24
 AMC Scream Unseen: August 3
+AMC Scream Unseen: December 21
 American Doctor
 American Graffiti
 American Martyr: The Stanley Rother Story
@@ -233,8 +234,8 @@ Digger
 Dire Duplicity
 Disclosure Day
 Disco
-Dive In Wonderland
 Dive in Wonderland
+Dive In Wonderland
 Dnk
 Doctor Who: The Satan Pit
 DocuWest Civil Rights Night: Who's the We
@@ -328,8 +329,8 @@ Ghost Dog: The Way of the Samurai
 Ghost in the Cell
 Ghost in the Shell
 Ghost in the Shell (Dubbed)
-Ghost in the Shell (Subtitled)
 Ghost in the Shell (SUBTITLED)
+Ghost in the Shell (Subtitled)
 Ghost in the Shell 30th Anniversary - 4K
 Ghost Soldier
 Ghost: 2 Big To Rig
@@ -351,13 +352,13 @@ Godzilla vs. Megalon
 Goldfinger
 Gone With The Wind
 Good Will Hunting
-Goodfellas
 GoodFellas
+Goodfellas
 Goosebumps
 Gotta Have Faith: George Michael Imax Early Access Event
 Gozu
-Grateful Dead Meet-Up At The Movies 2026
 Grateful Dead Meet-Up at the Movies 2026
+Grateful Dead Meet-Up At The Movies 2026
 Green Room
 Gremlins
 Gremlins 2: The New Batch
@@ -617,8 +618,8 @@ Other Mommy
 Other Mommy Fan Event Screenings
 Out of Sight
 Over the Hedge
-Ozzy & Black Sabbath: Back To The Beginning
 Ozzy & Black Sabbath: Back to the Beginning
+Ozzy & Black Sabbath: Back To The Beginning
 Paddington 2
 Paddington in Peru
 Paging Hezbollah
@@ -656,8 +657,8 @@ Project Hail Mary
 Prom Night
 Psycho II
 Pulp Fiction
-Pulp: What Do You Do For An Encore?
 Pulp: What Do You Do for an Encore?
+Pulp: What Do You Do For An Encore?
 Pulse
 Punisher: War Zone
 Pure Scum
@@ -784,16 +785,16 @@ Swingers
 Tales from Earthsea 20th Anniversary
 Tales From the Hood
 Tally Brown, New York
-Teenage Sex And Death At Camp Miasma
 Teenage Sex and Death at Camp Miasma
+Teenage Sex And Death At Camp Miasma
 Tenebre
 Tenzing
 Terminator 2: Judgment Day
 Terrifier
 Terrifier 2
 Terrifier 3
-Terror in the Aisles II (12-Hour Horror Marathon)
 Terror IN THE Aisles II (12-Hour Horror Marathon)
+Terror in the Aisles II (12-Hour Horror Marathon)
 Terror Tuesday: the Texas Chainsaw Massacre Part 2
 Texas Chain Saw Day
 Texas Chainsaw Day
@@ -841,8 +842,8 @@ The Devil Queen
 The Devils
 The Dog Stars
 The Doors
-The End of Evangelion (Evangelion 30th Movie Fest)
 The End Of Evangelion (Evangelion 30th Movie Fest)
+The End of Evangelion (Evangelion 30th Movie Fest)
 The End of Oak Street
 The Faculty
 The Fast and the Furious
@@ -904,6 +905,7 @@ The Lost Boys
 The Magic Faraway Tree
 The Magnificent Ambersons
 The Maltese Falcon
+The Matrix
 The Merry Widow: Met Summer Encore 2026
 The Metropolitan Opera: Carmen
 The Metropolitan Opera: Carmen Encore
@@ -914,6 +916,7 @@ The Metropolitan Opera: The Magic Flute Holiday
 The Mongoose
 The Mosquito Bowl
 The Mosquito Bowl: Fan Event Livestream Q&A with Director Peter Berg
+The Muppet Christmas Carol
 The Musical
 The Neon Demon
 The Neverending Story
@@ -923,8 +926,8 @@ The Nightmare Before Christmas Re-Release
 The Nutty Professor:
 The Odyssey
 The Odyssey on Digital 4K
-The Only Living Pickpocket in New York
 The Only Living Pickpocket In New York
+The Only Living Pickpocket in New York
 The Outsiders: The Complete Novel
 The Passion of the Christ
 The Passion of the Christ (2026 Event)
@@ -998,8 +1001,8 @@ Tom and Jerry: The Forbidden Compass
 Tomorrow X Together World Tour 'ACT : Tomorrow'
 Tony
 Touch of Evil
-Toxic: A Fairy Tale for Grown-Ups
 Toxic: A Fairy Tale For Grown-ups
+Toxic: A Fairy Tale for Grown-Ups
 Toy Story 5
 Traces of Justice
 Trading Places
@@ -1016,8 +1019,8 @@ Under the Skin
 Union County
 Unzipped
 Us
-V for Vendetta
 V For Vendetta
+V for Vendetta
 Vanilla Sky
 Verity
 Victorian Psycho
@@ -1036,8 +1039,8 @@ Werwulf
 Wet Hot American Summer
 Wet Hot American Summer:
 Whalefall
-Wham! 10 Days in China
 Wham! 10 Days In China
+Wham! 10 Days in China
 What Have I Done to Deserve This?
 When Harry Met Sally...
 Where is the Friend's House?
@@ -1047,8 +1050,8 @@ Wild at Heart
 Wild At Heart - Unrated
 Wild Horse Nine
 Wildwood
-Willy Wonka & the Chocolate Factory
 Willy Wonka & The Chocolate Factory
+Willy Wonka & the Chocolate Factory
 Winchester '73
 Women on the Verge of a Nervous Breakdown
 Wto/99

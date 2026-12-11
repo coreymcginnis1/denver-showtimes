@@ -14,7 +14,7 @@
     landmark_greenwood: "Landmark Greenwood Village", harkins_arvada: "Harkins Arvada", harkins_northfield: "Harkins Northfield",
     amc_cherry_creek: "AMC Cherry Creek", cinemark_belmar: "Cinemark Bel Mar", regal_river_point: "Regal River Point",
     cinemark_aurora: "Cinemark Aurora", regal_southglenn: "Regal SouthGlenn", regal_colorado_mills: "Regal Colorado Mills",
-    amc_bowles: "AMC Bowles Crossing", amc_highlands_ranch: "AMC Highlands Ranch", movie_tavern_aurora: "Movie Tavern Aurora",
+    amc_bowles: "AMC Bowles Crossing", amc_highlands_ranch: "AMC Highlands Ranch",
     amc_arapahoe: "AMC Arapahoe Crossing",
     dairy: "Dairy Arts Center", cu_ifs: "CU Film Series", amc_orchard: "AMC Orchard", amc_flatiron: "AMC Flatiron Crossing",
     amc_southlands: "AMC Southlands", emagine_parker: "Emagine Parker", amc_brighton: "AMC Brighton", amc_castle_rock: "AMC Castle Rock",
@@ -27,7 +27,6 @@
     ["Harkins", "https://www.harkins.com/"],
     ["Cinemark", "https://www.cinemark.com/"],
     ["Alamo Drafthouse", "https://drafthouse.com/denver"],
-    ["Movie Tavern", "https://www.marcustheatres.com/"],
     ["Emagine", "https://www.emagine-entertainment.com/"],
     ["Dairy Arts Center", "https://thedairy.org/cinema/"],
     ["CU International Film Series", "https://www.internationalfilmseries.com/"]   // Marcus runs it; movietavern.com's certificate had lapsed (Nov 2026)
@@ -39,7 +38,7 @@
     landmark_greenwood: "Landmark Greenwood Village", harkins_arvada: "Harkins Arvada", harkins_northfield: "Harkins Northfield",
     amc_cherry_creek: "AMC Cherry Creek", cinemark_belmar: "Cinemark Bel Mar", regal_river_point: "Regal River Point",
     cinemark_aurora: "Cinemark Aurora", regal_southglenn: "Regal SouthGlenn", regal_colorado_mills: "Regal Colorado Mills",
-    amc_bowles: "AMC Bowles Crossing", amc_highlands_ranch: "AMC Highlands Ranch", movie_tavern_aurora: "Movie Tavern Aurora",
+    amc_bowles: "AMC Bowles Crossing", amc_highlands_ranch: "AMC Highlands Ranch",
     amc_arapahoe: "AMC Arapahoe Crossing",
     dairy: "Dairy Arts Center", cu_ifs: "CU Film Series", amc_orchard: "AMC Orchard", amc_flatiron: "AMC Flatiron Crossing",
     amc_southlands: "AMC Southlands", emagine_parker: "Emagine Parker", amc_brighton: "AMC Brighton", amc_castle_rock: "AMC Castle Rock",
@@ -64,6 +63,14 @@
     return [sh.fmt == null && s.fmt ? fmtName(s.fmt) : "", sh.lang == null && s.lang ? s.lang : ""].filter(Boolean).join(", ");
   }
   var COUNTRY = (function () { try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) { return null; } })();
+  // Browsers name some countries the way their locale data does: Apple's reads "China mainland",
+  // Chrome's "Hong Kong SAR China" and "Congo - Kinshasa". Plain names here, and "and" for "&".
+  var COUNTRY_NAME = { CN: "China", HK: "Hong Kong", MO: "Macao", TW: "Taiwan", PS: "Palestine", MM: "Myanmar",
+    CD: "DR Congo", CG: "Republic of the Congo", KR: "South Korea", KP: "North Korea", GB: "United Kingdom" };
+  function countryName(c) {
+    if (COUNTRY_NAME[c]) return COUNTRY_NAME[c];
+    try { return COUNTRY ? COUNTRY.of(c).replace(/ & /g, " and ") : c; } catch (e) { return c; }
+  }
   var LANGUAGE = (function () { try { return new Intl.DisplayNames(["en"], { type: "language" }); } catch (e) { return null; } })();
   // A showing "in Japanese" (Harkins says only that) is the subtitled original when the film is
   // Japanese (TMDB's original language), or a dub when it isn't ("Spanish language" on an English film).
@@ -185,7 +192,7 @@
   var REPERTORY_DAYS = 730;
   var RUN_GAP_DAYS = 3;     // a new release off today but back within this many days is still "Now playing"
   var SPAN_SHOWN = 3;       // All dates / search: theaters listed before "Show all N theaters"
-  var TK_SHOWN = 5;         // phones: theaters in the opened checklist before "Show all 32 theaters"
+  var TK_SHOWN = 5;         // phones: theaters in the opened checklist before "Show all N theaters"
   var TK_CHECKED = 3;       // ... plus up to this many checked theaters further out
   var CLAMP_PX = 210;       // a card's times stop here (styles.css .venues.clamp) ...
   var CLAMP_SLACK = 90;     // ... but only when that hides this much more: never a button for a line or two
@@ -326,12 +333,12 @@
   }
 
   // Phones list the theaters top to bottom: the nearest few and a few checked ones, the rest
-  // behind "Show all 32 theaters" so Show / Sort aren't a long scroll away. Picked when the list
+  // behind "Show all N theaters" so Show / Sort aren't a long scroll away. Picked when the list
   // opens or the zip / distance changes, not on each tap, so a row never vanishes as it's unchecked.
   function pickShownTheaters() {
     var near = theaters.slice().sort(function (a, b) { return (miles(a) || 0) - (miles(b) || 0); });
     // Checked theaters further out stay in the short list too, but only a few ("any distance" checks
-    // all 32, which kept the list from ever getting shorter).
+    // all of them, which kept the list from ever getting shorter).
     var far = near.filter(function (t, n) { return n >= TK_SHOWN && state.theaters.has(t.key); });
     var keep = near.slice(0, TK_SHOWN).concat(far.length <= TK_CHECKED ? far : []);
     state.tShown = new Set(keep.map(function (t) { return t.key; }));
@@ -405,11 +412,13 @@
     var f = films[i], img = f.posters.length ? posterHTML(i, "art") : fallbackHTML(f);
     return '<a class="plink" href="' + href + '" data-film="' + i + '" tabindex="-1" aria-hidden="true">' + img + "</a>";
   }
-  // "Poland, 2026, 1h 22m, R, Metacritic 86" on the film page: the country of origin, only when the US
+  // "Poland, 2026, 1h 22m, R, Metacritic 86" on the film page: the countries of origin, only when the US
   // isn't one of them (an American film made with foreign money stays unlabeled: Paper Tiger read
   // "Brazil" from a Brazilian co-producer); Metacritic as the film's Wikipedia article reports it.
   function factsOf(f) {
-    var where = f.countries.indexOf("US") >= 0 ? [] : f.countries.slice(0, 1).map(function (c) { return COUNTRY ? COUNTRY.of(c) : c; });
+    // Every country listed ("France and Palestine"): the first alone made a co-production read as
+    // only its first funder's.
+    var where = f.countries.indexOf("US") >= 0 || !f.countries.length ? [] : [listOf(f.countries.map(countryName))];
     return where.concat([f.year, f.runtime ? runtime(f.runtime) : "", f.rating, f.mc != null ? "Metacritic " + f.mc : ""])
       .filter(Boolean).join(", ");
   }
@@ -896,7 +905,7 @@
   // Fandango's links go straight to the seats; the theater's own site skips Fandango's fee and earns
   // the chain's rewards, but needs the time picked again (Fandango's data has no chain showtime ids).
   var CHAINS = [["amctheatres.com", "AMC"], ["regmovies.com", "Regal"], ["harkins.com", "Harkins"], ["cinemark.com", "Cinemark"],
-    ["emagine-entertainment.com", "Emagine"], ["marcustheatres.com", "Movie Tavern"]];
+    ["emagine-entertainment.com", "Emagine"]];
   function chainOf(url) {
     var host = ""; try { host = new URL(url).hostname; } catch (e) { return "the theater"; }
     for (var n = 0; n < CHAINS.length; n++) if (host === CHAINS[n][0] || host.slice(-CHAINS[n][0].length - 1) === "." + CHAINS[n][0]) return CHAINS[n][1];

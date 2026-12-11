@@ -218,6 +218,7 @@ def run(config_path: str = "config.toml", only: set[str] | None = None) -> dict:
 
     collected: list[Showtime] = []
     failed: list[str] = []
+    empty: list[str] = []     # nothing in the two-week window; judged after the look-ahead below
     for key, tc in cfg.theaters.items():
         if not tc.enabled or (only and key not in only):
             continue
@@ -228,17 +229,18 @@ def run(config_path: str = "config.toml", only: set[str] | None = None) -> dict:
         try:
             rows = cls(cfg, tc, key=key).fetch(today, end)
         except Exception:
-            log.exception("scraper %s failed", key)
-            rows = []
+            log.exception("scraper %s failed — keeping its last published rows", key)
+            failed.append(key)
+            continue
         if rows:
             collected.extend(rows)
-        else:  # no theater is empty for two straight weeks, so treat this as a failure
-            log.error("theater %s returned no showtimes — keeping its last published rows", key)
-            failed.append(key)
+        else:
+            empty.append(key)
 
     # Beyond the window: sources that can look far ahead cheaply (Sie, Landmark, Alamo) report
     # months out, so "All dates" shows what's announced (35mm runs, openings). A failure here never
     # fails a theater; the chains (Fandango, a request per day) don't take part.
+    ahead_found: set[str] = set()
     if cfg.ahead_days > cfg.days_ahead:
         far = today + timedelta(days=cfg.ahead_days)
         for key, tc in cfg.theaters.items():
@@ -250,7 +252,19 @@ def run(config_path: str = "config.toml", only: set[str] | None = None) -> dict:
             except Exception as e:
                 log.warning("film look-ahead %s: %s", key, e)
                 rows = []
+            if rows:
+                ahead_found.add(key)
             collected.extend(rows)
+
+    # A theater with nothing in the next two weeks has failed (a busy theater never goes two weeks
+    # dark), unless its look-ahead found later showings or it's marked seasonal: CU's Film Series
+    # goes quiet between terms (Dec 2026: nothing until Jan 15, flagged stale every day).
+    for key in empty:
+        if key in ahead_found or cfg.theaters[key].seasonal:
+            log.info("theater %s: nothing in the next %d days (between runs or terms)", key, cfg.days_ahead)
+            continue
+        log.error("theater %s returned no showtimes — keeping its last published rows", key)
+        failed.append(key)
 
     tcfg = cfg.titles
     normalized: list[Showtime] = []
@@ -286,6 +300,9 @@ def run(config_path: str = "config.toml", only: set[str] | None = None) -> dict:
     feed["film_meta"] = {t: m for t, m in film_meta.items() if t in set(feed["films"])}
     if cfg.tmdb.enabled:
         add_languages(feed["film_meta"], (previous or {}).get("film_meta"), cfg.tmdb.languages)
+    for title, codes in cfg.tmdb.countries.items():   # [tmdb.countries]: TMDB's origin is wrong for these
+        if title in feed["film_meta"] and codes:
+            feed["film_meta"][title]["countries"] = list(codes)
     if cfg.omdb.enabled:   # off: ratings dropped from the site (see CLAUDE.md "Ratings")
         add_scores(feed["film_meta"], (previous or {}).get("film_meta"))
     if cfg.critics.metacritic:   # before the page views: the article reads are fewer, and paced

@@ -18,6 +18,7 @@ class TheaterCfg(BaseModel):
     lat: Optional[float] = None      # where the theater is, for the site's distance-from-zip filter
     lon: Optional[float] = None
     site: Optional[str] = None       # the theater's own page, for "Or buy from AMC directly" (Fandango theaters)
+    seasonal: bool = False           # goes dark between terms (CU's Film Series): empty isn't a failure
 
 
 class Filters(BaseModel):
@@ -111,6 +112,10 @@ class TmdbCfg(BaseModel):
     # Film title as the site shows it -> its languages (ISO 639-1 codes) in the order the page lists
     # them, where the automatic one is wrong or incomplete: Fjord = ["en", "ro", "no"].
     languages: dict[str, list[str]] = Field(default_factory=dict)
+    # Film title as the site shows it -> its countries (ISO 3166 codes) in the order the page lists
+    # them, where TMDB's country of origin is wrong: it often follows the money, so a Palestinian
+    # film co-produced from London reads "United Kingdom" ("Palestine 36" = ["PS"]).
+    countries: dict[str, list[str]] = Field(default_factory=dict)
 
 
 class OmdbCfg(BaseModel):

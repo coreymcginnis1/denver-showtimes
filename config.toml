@@ -228,16 +228,8 @@ lat = 39.5603
 lon = -104.9911
 site = "https://www.amctheatres.com/movie-theatres/denver/amc-highlands-ranch-24"
 
-[theaters.movie_tavern_aurora]
-enabled = true
-default_on = false
-name = "Movie Tavern Aurora"
-color = "#8C5E3C"
-scraper = "fandango"
-location = "AAUFX"
-lat = 39.6547
-lon = -104.7703
-site = "https://www.marcustheatres.com/theatre-locations/movie-tavern-aurora"
+# Movie Tavern Aurora (Marcus, AAUFX) closed: Marcus announced its last day for Oct 31, 2026 as its
+# lease ended; its last showtimes on Fandango were Dec 3, and Fandango has listed none since.
 
 [theaters.amc_arapahoe]
 enabled = true
@@ -269,6 +261,7 @@ name = "International Film Series (CU Boulder)"
 color = "#CFB87C"
 scraper = "cu_ifs"                # CU's public events calendar (Localist), IFS group
 location = "13934"
+seasonal = true                   # dark between terms (winter break, summer): empty isn't a failure
 lat = 40.0083
 lon = -105.2684
 
@@ -469,6 +462,13 @@ enabled = true
 # Catalan and English), so a film in several gets them here.
 [tmdb.languages]
 "Fjord" = ["en", "ro", "no"]        # Mungiu, 2026: TMDB says Romanian only
+
+# A film's countries, where TMDB's country of origin is wrong: the title as the site shows it ->
+# ISO 3166 codes, in the order the page lists them ("Palestine", "France and Palestine"). TMDB's
+# often follows the money, so a Palestinian film co-produced from London or Paris reads "United
+# Kingdom" or "France". Its whole list shows otherwise (none for a film that includes the US).
+[tmdb.countries]
+"Palestine 36" = ["PS"]             # Annemarie Jacir, 2025, Palestine's Oscar submission; TMDB: UK
 
 # Metacritic scores as each film's English Wikipedia article reports them, shown on the film
 # page only (no sort). Wikipedia carries them much sooner than OMDb (see CLAUDE.md "Ratings").

@@ -41,15 +41,17 @@ scrapers → cleanup rules → TMDB match → trending, openings → public/data
 - **Pull requests** run `pytest` and a `--dry-run` scrape from GitHub's network with the real
   secrets. The dry run prints a `MATCH |` line per film (TMDB id, release, IMDb id) for reviewing
   matches, plus new titles and cleanup-rule suggestions.
-- **A theater that fails** (exception or zero rows) keeps its upcoming rows from the last feed and is
-  listed in `stale_theaters`; the site still publishes, then the run is marked failed so GitHub
+- **A theater that fails** (an exception, or nothing in the next two weeks *and* nothing in its
+  90-day look-ahead, unless it's `seasonal`) keeps its upcoming rows from the last feed and is
+  listed in `stale_theaters`; CU's Film Series is `seasonal` (dark between terms: Dec 2026 it was
+  flagged daily over winter break, its next screening Jan 15); the site still publishes, then the run is marked failed so GitHub
   emails Corey. Each run's summary has a per-theater table (flags drops over half), TMDB coverage
   and the new titles.
 - **Nothing piles up:** each run rebuilds `data.json` for today … +14 days (Sie, Landmark and Alamo
   to +90, ~350 more showings); `openings` forget films
   400 days after they last opened; `film_meta`/`tmdb_ids` hold only current films. Events carry only
   the fields the site reads (no nulls), and each poster URL only on a film's first showing
-  (`_build_feed`; the page gathers posters per film), so with 32 theaters (~10,400 showings) a daily
+  (`_build_feed`; the page gathers posters per film), so with 31 theaters (~10,400 showings) a daily
   data commit is ~6.2 MB raw, ~775 KB as served (gzip). Most of what's left is Fandango ticket
   links (a unique hash each). Git history grows ~60–200 MB/year; don't rewrite history to trim it.
 
@@ -68,7 +70,7 @@ Tests never touch the network (`tests/conftest.py` unsets tokens and stubs Wikip
 - `src/movie_scraper/` — `python -m movie_scraper` (`--theater KEY`, `--dry-run`, `--output`,
   `--summary`, `--compare-trending`, `-v`). Python 3.11+; httpx, pydantic.
   - `scrapers/` — `sie_eventive.py`, `landmark.py`, `alamo.py`, `fandango.py` (AMC/Regal/Harkins/
-    Cinemark/Emagine/Movie Tavern), `dairy.py` (Dairy Arts Center), `cu_ifs.py` (CU Film Series).
+    Cinemark/Emagine), `dairy.py` (Dairy Arts Center), `cu_ifs.py` (CU Film Series).
   - `pipeline.py` — cleanup, TMDB standardization, openings, trending, feed, run summary.
   - `tmdb.py` · `wikipedia.py` (page views, Metacritic, Wikidata's original language) · `omdb.py` (off) · `formats.py` · `config.py` · `cli.py` · `models.py`.
 - `public/` — `index.html`, `styles.css`, `app.js` (vanilla, no build), `zips.json`,
@@ -88,7 +90,7 @@ optional `end`/`allDay`, `extendedProps`: `theater`, `screen`, `fmt`, `ticketUrl
 
 ## Theaters (`config.toml` `[theaters.*]`)
 
-Thirty-two theaters: **every year-round theater within 30 mi of 80218** (checked on Fandango Nov
+Thirty-one theaters: **every year-round theater within 30 mi of 80218** (checked on Fandango Nov
 2026; Longmont's Regal sits right on the line), plus Boulder's two film venues, so readers anywhere in
 the metro can find the ones nearest them. Sie and Landmark Mayan start on; the rest have
 `default_on = false`. One scraper can back several theaters via `scraper` +
@@ -104,14 +106,13 @@ the metro can find the ones nearest them. Sie and Landmark Mayan start on; the r
 | AMC Dine-In Cherry Creek 8 / Bowles Crossing 12 / Highlands Ranch 24 / Arapahoe Crossing 16 | **Fandango**; AAADR / AABAT / AAECM / AAEWN |
 | Regal River Point / SouthGlenn / UA Colorado Mills | **Fandango**; AAVKZ / AAVRY / AAQQK |
 | Cinemark Century Bel Mar 16 and XD / Century Aurora and XD | **Fandango**; AARMQ / AAJNI |
-| Movie Tavern Aurora (Marcus) | **Fandango**; AAUFX |
 | AMC Orchard 12 / Flatiron Crossing 14 / Southlands 16 / Showplace Brighton 12 / Castle Rock 12 | **Fandango**; AAUUN / AAQBW / AATXU / AATIQ / AATTI |
 | Emagine Parker · Cinemark Century Boulder · Regal Village at the Peaks (Longmont) | **Fandango**; AAQPS · AAUNI · AAHTU |
 | Dairy Arts Center, Boulder (Boedecker + Gordon Gamm Theaters) | thedairy.org's The Events Calendar REST API, `/wp-json/tribe/events/v1/events?categories=cinema` (one ranged request, 90-day look-ahead; skips Cinema Club talks and youth board meetings by tag; strips the run dates from titles, "Queen at Sea \| Nov. 11 – 14") |
 | International Film Series (CU Boulder), Muenzinger Auditorium | CU's Localist calendar API, `calendar.colorado.edu/api/2/events?group_id=13934` (Film-type events only, 90-day look-ahead, 1 s between pages per robots.txt). internationalfilmseries.com refuses automated requests (403, robots.txt included), so it isn't touched; links go there. Most but maybe not all IFS films reach the campus calendar. |
 | Alamo Drafthouse Sloans Lake / Westminster / Littleton | `drafthouse.com/s/mother/v2/schedule/venue/<location>` (JSON, one request each, whole schedule); `sloans-lake` / `westminster` / `littleton` |
 
-- **AMC, Regal, Harkins, Cinemark and Movie Tavern come from Fandango:** amctheatres.com and
+- **AMC, Regal, Harkins, Cinemark and Emagine come from Fandango:** amctheatres.com and
   regmovies.com block scrapers (Cloudflare / bot challenges); Fandango's `napi` JSON is open over
   plain httpx, and its ticket links work. One request per theater per day (~0.3 s each), so the ten
   added in Nov 2026 cost under a minute a run. Fandango silently serves a grey "F" placeholder image
@@ -123,8 +124,9 @@ the metro can find the ones nearest them. Sie and Landmark Mayan start on; the r
   with the site's address (`base.USER_AGENT`), and its terms say nothing about automated access.
   Radius map: claude.ai artifact "80218 Theater Radius". Not on Fandango: the 88 Drive-In
   (Commerce City, seasonal, first-run double features; would need its own scraper) and summer-only
-  series (Elitch Theatre, Sunset Cinema, the Bug's occasional nights). Closed: the Esquire (July
-  2024), Chez Artiste (Aug 2024), Denver Mart Drive-In (2021). The ten chains added Nov 2026 mostly
+  series (Elitch Theatre, Sunset Cinema, the Bug's occasional nights). Closed: Movie Tavern Aurora
+  (Marcus; last day announced for Oct 31, 2026 as its lease ended, last Fandango showtimes Dec 3,
+  removed Dec 10), the Esquire (July 2024), Chez Artiste (Aug 2024), Denver Mart Drive-In (2021). The ten chains added Nov 2026 mostly
   repeat films playing nearer in, but brought ~21 films found nowhere else (Fathom-style repertory:
   Goldfinger, Scarface, Miami Vice…) and three more IMAX screens (Colorado Mills, Highlands Ranch,
   Arapahoe Crossing).
@@ -249,6 +251,12 @@ Each run lists titles new since the last (tracked in `known_titles.txt`; dry run
   If it comes back: his headings read "Title | Directed by … | N minutes", Rep Scene posts use bold
   titles in lists, titles differ from TMDB's ("Sirat", "Withnail & I"), and the feed holds only the
   latest ~16 posts.
+- **"Palestine" for PS (Dec 11, 2026, Corey):** the name the Academy (Oscar submissions), festivals
+  and Wikipedia use; TMDB says "Palestinian Territory", browsers "Palestinian Territories", the UN
+  "State of Palestine". TMDB's country of origin often names a Palestinian film's co-producer
+  instead (Palestine 36: UK, Bye Bye Tiberias: France), so the page lists every country TMDB gives
+  and `[tmdb.countries]` fixes the rest by hand. Dropping the country line was the alternative;
+  Corey kept it as useful context on the film page.
 - **Showtimes read as ticket links (Nov 18, 2026, Corey):** times used to underline only on mouse
   hover, so on a phone nothing said they were tappable. Now every upcoming time (cards, film page,
   schedule) has a thin grey underline (`--box`), brick on hover or while tapped (`:active`; iOS
@@ -273,12 +281,12 @@ redesign directions" (A listings + C program won; B marquee rejected).
   ("All dates", then the weekday, never "Today", "Nov" over a big "10" over "Tue", like a tear-off calendar, every day the same width; the selected day is a brick block) · **Theaters**:
   "Theaters near [zip] within 1 mi / 3 mi / 5 mi / any distance / clear" (no 10 mi on purpose: past
   5 mi, readers pick a specific theater by name; "clear" unchecks them all so picking one far theater
-  isn't 31 untaps, and an empty pick isn't kept: a reload starts from the defaults) and a checklist of all 32 nearest first
+  isn't 31 untaps, and an empty pick isn't kept: a reload starts from the defaults) and a checklist of all 31 nearest first
   with miles in one row that scrolls sideways: no scrollbar, the side with more fades and gets a ‹ / ›
   arrow (no counts, no theater colors). **Phones** fold theaters *and* Show/Sort into one line, "At Sie
   and Mayan, all films, newest first · Change", with search under it; opened, the checklist runs top
   to bottom with the 5 nearest plus checked ones further out when there are at most 3 (`TK_SHOWN`,
-  `TK_CHECKED`; picked on open / zip / distance / collapse, not per tap) and "Show all 32 theaters" /
+  `TK_CHECKED`; picked on open / zip / distance / collapse, not per tap) and "Show all 31 theaters" /
   "Show fewer theaters", so Show / Sort stay close. Expanded, "Show fewer theaters" sticks to the
   bottom of the screen until the list ends. Hover colors
   only apply under `(hover: hover)` (a tap leaves :hover stuck on phones). The masthead is one line and
@@ -331,7 +339,11 @@ redesign directions" (A listings + C program won; B marquee rejected).
   on a movie and see all upcoming showtimes… to plan ahead around a specific movie", like a ticketing
   site's film page): "← All films", the poster and details (director(s), country if not the US (TMDB's
   `origin_country`, else its production countries, and none when the US is among them: by production
-  countries alone Paper Tiger read "Brazil" and The Departed "Hong Kong", 35 of 167 films off), year,
+  countries alone Paper Tiger read "Brazil" and The Departed "Hong Kong", 35 of 167 films off; every
+  listed country, "United Kingdom and Portugal", up to five kept; `[tmdb.countries]` in config.toml
+  replaces TMDB's where it follows the money, "Palestine 36" = PS, which TMDB files under the UK;
+  plain names from `COUNTRY_NAME` where browsers' own read oddly, iPhones' "China mainland" for China,
+  and "Palestine", see Decisions), year,
   runtime, rating, Metacritic as Wikipedia reports it (`film_meta.metacritic`), TMDB synopsis
   (three lines and "More" on phones), Letterboxd link), a strip of **every date it plays** (up to
   90 days where the theater lists that far, styled like the day strip and sticky on scroll) led by an
@@ -443,7 +455,7 @@ redesign directions" (A listings + C program won; B marquee rejected).
   (`dst-theaters` in `localStorage`, never sent anywhere); the zip is never saved. Third-party
   requests are poster images only (TMDB, Fandango, theaters). Keep it that way.
 - **Footer** credits TMDB (logo + required notice; posters, directors and synopses) and Wikipedia
-  (page views and Metacritic scores), and links each theater company's site (one link per company; Movie Tavern goes to marcustheatres.com, as movietavern.com's certificate had lapsed in Nov 2026).
+  (page views and Metacritic scores), and links each theater company's site (one link per company).
 - **Cache-busting:** `index.html` loads `styles.css`/`app.js` with `?v=__ASSET_VERSION__`, replaced
   with the commit SHA on deploy; `data.json` is fetched `no-store`. OG tags use `__SITE_URL__`.
 

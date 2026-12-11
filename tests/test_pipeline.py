@@ -279,9 +279,10 @@ def test_every_theater_within_15_miles_is_configured():
     c = fresh_cfg()
     added = {"amc_cherry_creek": "AAADR", "cinemark_belmar": "AARMQ", "regal_river_point": "AAVKZ",
              "cinemark_aurora": "AAJNI", "regal_southglenn": "AAVRY", "regal_colorado_mills": "AAQQK",
-             "amc_bowles": "AABAT", "amc_highlands_ranch": "AAECM", "movie_tavern_aurora": "AAUFX",
+             "amc_bowles": "AABAT", "amc_highlands_ranch": "AAECM",
              "amc_arapahoe": "AAEWN"}
-    assert len(c.theaters) == 32                 # + the ten out to 30 mi (test_scrapers)
+    assert len(c.theaters) == 31                 # + the ten out to 30 mi (test_scrapers); Movie Tavern closed
+    assert "movie_tavern_aurora" not in c.theaters
     for key, tid in added.items():
         t = c.theaters[key]
         assert t.enabled and t.default_on is False and t.scraper == "fandango" and t.location == tid
@@ -379,6 +380,48 @@ def test_failed_theater_keeps_upcoming_rows(flaky_site, fetch):
     assert feed["stale_theaters"] == ["flaky"]
     assert titles == {"Fresh Film", "Upcoming"}   # past rows age out; healthy theater is replaced
     assert feed["films"] == ["Fresh Film", "Upcoming"]
+
+
+def test_quiet_two_weeks_isnt_a_failure_when_later_showings_or_seasonal(flaky_site, monkeypatch):
+    """CU's Film Series over winter break: nothing in the window, but a screening in January."""
+    config, state = flaky_site
+    later = datetime.combine(datetime.now(DEN).date() + timedelta(days=36), datetime.min.time()).replace(hour=19, tzinfo=DEN)
+
+    class Quiet:
+        def __init__(self, cfg, tc, key=None):
+            self.key = key
+
+        def fetch(self, start, end):
+            return [st("Fresh Film", 19, "good")] if self.key == "good" else []
+
+        def fetch_ahead(self, start, end):
+            return [Showtime(theater="flaky", theater_name="Flaky", film_title="January Film", start=later)] if self.key == "flaky" else []
+
+    monkeypatch.setattr(pipeline, "SCRAPERS", {"good": Quiet, "flaky": Quiet})
+    feed = run(str(config))
+    assert feed["stale_theaters"] == []
+    assert {e["title"] for e in feed["events"]} == {"Fresh Film", "January Film"}
+
+    # Seasonal: nothing at all (a summer break past the look-ahead) isn't a failure either.
+    config.write_text(config.read_text(encoding="utf-8").replace('name = "Flaky"', 'name = "Flaky"\nseasonal = true'), encoding="utf-8")
+    state["fetch"] = lambda: []
+    monkeypatch.setattr(pipeline, "SCRAPERS", {"good": type(Quiet)("Plain", (Quiet,), {"fetch_ahead": lambda self, s, e: []}),
+                                               "flaky": type(Quiet)("Plain", (Quiet,), {"fetch_ahead": lambda self, s, e: []})})
+    feed = run(str(config))
+    assert feed["stale_theaters"] == []
+    assert {e["title"] for e in feed["events"]} == {"Fresh Film"}
+
+
+def test_configured_countries_replace_tmdbs(flaky_site, monkeypatch):
+    """[tmdb.countries] fixes a film TMDB files under its co-producer's country."""
+    config, state = flaky_site
+    state["fetch"] = lambda: [st("Palestine 36", 20, "flaky")]
+    config.write_text(config.read_text(encoding="utf-8") + '[tmdb]\nenabled = false\n[tmdb.countries]\n"Palestine 36" = ["PS"]\n', encoding="utf-8")
+    previous = json.loads((config.parent / "data.json").read_text(encoding="utf-8"))
+    previous.update(film_meta={"Palestine 36": {"tmdb_id": 9, "title": "Palestine 36", "countries": ["GB", "PS", "FR"]}}, tmdb_ids={"Palestine 36": 9})
+    (config.parent / "data.json").write_text(json.dumps(previous), encoding="utf-8")
+    feed = run(str(config))
+    assert feed["film_meta"]["Palestine 36"]["countries"] == ["PS"]
 
 
 def test_healthy_run_replaces_everything(flaky_site):

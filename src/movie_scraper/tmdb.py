@@ -115,7 +115,7 @@ def meta_from(m: dict) -> dict:
         # an American film with foreign co-producers read as foreign (Paper Tiger, US/Brazil/Italy, as
         # "Brazil"; The Departed as "Hong Kong").
         "countries": ([c for c in m.get("origin_country") or [] if c] or
-                      [c.get("iso_3166_1") for c in m.get("production_countries") or [] if c.get("iso_3166_1")])[:3],
+                      [c.get("iso_3166_1") for c in m.get("production_countries") or [] if c.get("iso_3166_1")])[:5],
         # For "Find a film": the top-billed cast and TMDB's genres ride along on the same request.
         "cast": [c["name"] for c in sorted((m.get("credits") or {}).get("cast") or [], key=lambda c: c.get("order", 99))
                  if c.get("name")][:5],

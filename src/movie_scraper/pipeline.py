@@ -300,6 +300,9 @@ def run(config_path: str = "config.toml", only: set[str] | None = None) -> dict:
     feed["film_meta"] = {t: m for t, m in film_meta.items() if t in set(feed["films"])}
     if cfg.tmdb.enabled:
         add_languages(feed["film_meta"], (previous or {}).get("film_meta"), cfg.tmdb.languages)
+    for title, codes in cfg.tmdb.countries.items():   # [tmdb.countries]: TMDB's origin is wrong for these
+        if title in feed["film_meta"] and codes:
+            feed["film_meta"][title]["countries"] = list(codes)
     if cfg.omdb.enabled:   # off: ratings dropped from the site (see CLAUDE.md "Ratings")
         add_scores(feed["film_meta"], (previous or {}).get("film_meta"))
     if cfg.critics.metacritic:   # before the page views: the article reads are fewer, and paced

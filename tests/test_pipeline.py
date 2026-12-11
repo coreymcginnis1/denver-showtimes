@@ -412,6 +412,18 @@ def test_quiet_two_weeks_isnt_a_failure_when_later_showings_or_seasonal(flaky_si
     assert {e["title"] for e in feed["events"]} == {"Fresh Film"}
 
 
+def test_configured_countries_replace_tmdbs(flaky_site, monkeypatch):
+    """[tmdb.countries] fixes a film TMDB files under its co-producer's country."""
+    config, state = flaky_site
+    state["fetch"] = lambda: [st("Palestine 36", 20, "flaky")]
+    config.write_text(config.read_text(encoding="utf-8") + '[tmdb]\nenabled = false\n[tmdb.countries]\n"Palestine 36" = ["PS"]\n', encoding="utf-8")
+    previous = json.loads((config.parent / "data.json").read_text(encoding="utf-8"))
+    previous.update(film_meta={"Palestine 36": {"tmdb_id": 9, "title": "Palestine 36", "countries": ["GB", "PS", "FR"]}}, tmdb_ids={"Palestine 36": 9})
+    (config.parent / "data.json").write_text(json.dumps(previous), encoding="utf-8")
+    feed = run(str(config))
+    assert feed["film_meta"]["Palestine 36"]["countries"] == ["PS"]
+
+
 def test_healthy_run_replaces_everything(flaky_site):
     config, state = flaky_site
     state["fetch"] = lambda: [st("New Flaky Film", 20, "flaky")]

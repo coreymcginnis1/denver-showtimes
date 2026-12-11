@@ -147,6 +147,8 @@ def test_meta_from_keeps_director_countries_and_synopsis():
     paper = tmdb.meta_from(dict(r(7, "Paper Tiger", "2026-11-10"), origin_country=["US"],
                                 production_countries=[{"iso_3166_1": "US"}, {"iso_3166_1": "BR"}, {"iso_3166_1": "IT"}]))
     assert paper["countries"] == ["US"]
+    parkour = tmdb.meta_from(dict(r(8, "Yalla Parkour", "2024-09-01"), origin_country=["SA", "QA", "SE", "PS"]))
+    assert parkour["countries"] == ["SA", "QA", "SE", "PS"]       # four kept: Palestine is last
     bare = tmdb.meta_from(r(6, "Gozu", "2003-07-11"))                 # a search result: none of these
     assert bare["directors"] == [] and bare["countries"] == [] and bare["overview"] is None
     assert bare["cast"] == [] and bare["genres"] == []

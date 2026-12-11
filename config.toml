@@ -463,6 +463,13 @@ enabled = true
 [tmdb.languages]
 "Fjord" = ["en", "ro", "no"]        # Mungiu, 2026: TMDB says Romanian only
 
+# A film's countries, where TMDB's country of origin is wrong: the title as the site shows it ->
+# ISO 3166 codes, in the order the page lists them ("Palestine", "France and Palestine"). TMDB's
+# often follows the money, so a Palestinian film co-produced from London or Paris reads "United
+# Kingdom" or "France". Its whole list shows otherwise (none for a film that includes the US).
+[tmdb.countries]
+"Palestine 36" = ["PS"]             # Annemarie Jacir, 2025, Palestine's Oscar submission; TMDB: UK
+
 # Metacritic scores as each film's English Wikipedia article reports them, shown on the film
 # page only (no sort). Wikipedia carries them much sooner than OMDb (see CLAUDE.md "Ratings").
 [critics]

@@ -412,11 +412,13 @@
     var f = films[i], img = f.posters.length ? posterHTML(i, "art") : fallbackHTML(f);
     return '<a class="plink" href="' + href + '" data-film="' + i + '" tabindex="-1" aria-hidden="true">' + img + "</a>";
   }
-  // "Poland, 2026, 1h 22m, R, Metacritic 86" on the film page: the country of origin, only when the US
+  // "Poland, 2026, 1h 22m, R, Metacritic 86" on the film page: the countries of origin, only when the US
   // isn't one of them (an American film made with foreign money stays unlabeled: Paper Tiger read
   // "Brazil" from a Brazilian co-producer); Metacritic as the film's Wikipedia article reports it.
   function factsOf(f) {
-    var where = f.countries.indexOf("US") >= 0 ? [] : f.countries.slice(0, 1).map(countryName);
+    // Every country listed ("France and Palestine"): the first alone made a co-production read as
+    // only its first funder's.
+    var where = f.countries.indexOf("US") >= 0 || !f.countries.length ? [] : [listOf(f.countries.map(countryName))];
     return where.concat([f.year, f.runtime ? runtime(f.runtime) : "", f.rating, f.mc != null ? "Metacritic " + f.mc : ""])
       .filter(Boolean).join(", ");
   }

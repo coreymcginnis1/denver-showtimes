@@ -251,6 +251,12 @@ Each run lists titles new since the last (tracked in `known_titles.txt`; dry run
   If it comes back: his headings read "Title | Directed by … | N minutes", Rep Scene posts use bold
   titles in lists, titles differ from TMDB's ("Sirat", "Withnail & I"), and the feed holds only the
   latest ~16 posts.
+- **"Palestine" for PS (Dec 11, 2026, Corey):** the name the Academy (Oscar submissions), festivals
+  and Wikipedia use; TMDB says "Palestinian Territory", browsers "Palestinian Territories", the UN
+  "State of Palestine". TMDB's country of origin often names a Palestinian film's co-producer
+  instead (Palestine 36: UK, Bye Bye Tiberias: France), so the page lists every country TMDB gives
+  and `[tmdb.countries]` fixes the rest by hand. Dropping the country line was the alternative;
+  Corey kept it as useful context on the film page.
 - **Showtimes read as ticket links (Nov 18, 2026, Corey):** times used to underline only on mouse
   hover, so on a phone nothing said they were tappable. Now every upcoming time (cards, film page,
   schedule) has a thin grey underline (`--box`), brick on hover or while tapped (`:active`; iOS
@@ -333,8 +339,11 @@ redesign directions" (A listings + C program won; B marquee rejected).
   on a movie and see all upcoming showtimes… to plan ahead around a specific movie", like a ticketing
   site's film page): "← All films", the poster and details (director(s), country if not the US (TMDB's
   `origin_country`, else its production countries, and none when the US is among them: by production
-  countries alone Paper Tiger read "Brazil" and The Departed "Hong Kong", 35 of 167 films off; plain
-  names from `COUNTRY_NAME` where browsers' own read oddly, iPhones' "China mainland" for China), year,
+  countries alone Paper Tiger read "Brazil" and The Departed "Hong Kong", 35 of 167 films off; every
+  listed country, "United Kingdom and Portugal", up to five kept; `[tmdb.countries]` in config.toml
+  replaces TMDB's where it follows the money, "Palestine 36" = PS, which TMDB files under the UK;
+  plain names from `COUNTRY_NAME` where browsers' own read oddly, iPhones' "China mainland" for China,
+  and "Palestine", see Decisions), year,
   runtime, rating, Metacritic as Wikipedia reports it (`film_meta.metacritic`), TMDB synopsis
   (three lines and "More" on phones), Letterboxd link), a strip of **every date it plays** (up to
   90 days where the theater lists that far, styled like the day strip and sticky on scroll) led by an

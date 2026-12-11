@@ -18,6 +18,7 @@ class TheaterCfg(BaseModel):
     lat: Optional[float] = None      # where the theater is, for the site's distance-from-zip filter
     lon: Optional[float] = None
     site: Optional[str] = None       # the theater's own page, for "Or buy from AMC directly" (Fandango theaters)
+    seasonal: bool = False           # goes dark between terms (CU's Film Series): empty isn't a failure
 
 
 class Filters(BaseModel):

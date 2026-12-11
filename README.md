@@ -6,7 +6,7 @@ times, tickets and add-to-calendar. A companion to Corey McGinnis's newsletter
 
 **Live:** https://coreymcginnis1.github.io/denver-showtimes/
 
-- **32 theaters**, from the Sie and the Mayan to the Alamos, AMC, Regal, Harkins, Cinemark and
+- **31 theaters**, from the Sie and the Mayan to the Alamos, AMC, Regal, Harkins, Cinemark and
   Boulder's Dairy Arts Center and CU film series. Readers pick theaters by name or by distance from
   their zip; the Sie and the Mayan start checked.
 - **Show** all films, new releases, repertory, or only those **on film** (35mm, 70mm and other
@@ -47,7 +47,7 @@ loads `data.json` and does everything else in the browser.
 | Alamo Drafthouse Sloans Lake, Westminster, Littleton | Alamo's schedule API |
 | Dairy Arts Center, Boulder | The Dairy's public events API (WordPress / The Events Calendar) |
 | International Film Series, CU Boulder | CU's public campus calendar (Localist API) |
-| 24 chain theaters: AMC, Regal, Harkins, Cinemark, Emagine, Movie Tavern | Fandango's showtime JSON (the chains' own sites block scrapers). Tickets link to Fandango, with a link to the theater's own site beside it. |
+| 23 chain theaters: AMC, Regal, Harkins, Cinemark, Emagine | Fandango's showtime JSON (the chains' own sites block scrapers). Tickets link to Fandango, with a link to the theater's own site beside it. |
 
 The list covers every year-round theater within 30 miles of zip 80218. Theaters, their
 coordinates and sources live in [`config.toml`](config.toml).

@@ -241,8 +241,8 @@ Digger
 Dire Duplicity
 Disclosure Day
 Disco
-Dive In Wonderland
 Dive in Wonderland
+Dive In Wonderland
 Dnk
 Doctor Who: The Satan Pit
 DocuWest Civil Rights Night: Who's the We
@@ -339,8 +339,8 @@ Ghost Dog: The Way of the Samurai
 Ghost in the Cell
 Ghost in the Shell
 Ghost in the Shell (Dubbed)
-Ghost in the Shell (SUBTITLED)
 Ghost in the Shell (Subtitled)
+Ghost in the Shell (SUBTITLED)
 Ghost in the Shell 30th Anniversary - 4K
 Ghost Soldier
 Ghost: 2 Big To Rig
@@ -363,8 +363,8 @@ Godzilla vs. Megalon
 Goldfinger
 Gone With The Wind
 Good Will Hunting
-GoodFellas
 Goodfellas
+GoodFellas
 Goosebumps
 Gotta Have Faith: George Michael Imax Early Access Event
 Gozu
@@ -388,8 +388,8 @@ Hanuman Ansh
 Hard Times
 Harry Potter & Deathly Hallows: Part 1 (HPD26)
 Harry Potter & Deathly Hallows: Part 2 (HPD26)
-Harry Potter And The Chamber of Secrets
 Harry Potter and the Chamber of Secrets
+Harry Potter And The Chamber of Secrets
 Harry Potter and the Deathly Hallows: Part 1
 Harry Potter and the Deathly Hallows: Part 2
 Harry Potter and the Goblet of Fire
@@ -500,8 +500,8 @@ King
 Kiss Kiss Bang Bang
 Kiss the Girls
 Kiss: End of the Road
-Klara and the Sun
 Klara and The Sun
+Klara and the Sun
 Klaus
 Krampus
 Kung Fu Soccer
@@ -527,6 +527,7 @@ Linkin Park: Unshatter
 Littermates
 Little Shop of Horrors
 Little Shop of Horrors The
+Little Women
 Little Women (1933)
 Little Women (2019)
 Lockbox
@@ -543,13 +544,13 @@ Malignant
 Manos: The Hands of Fate
 Marcel the Shell with Shoes On
 Marie Antoinette
-Married to the Mob
 Married To The Mob
+Married to the Mob
 Mars Attacks!
 Mary Oliver: Saved by the Beauty of the World
 Masters of the Universe
-Maya Lady
 Maya lady
+Maya Lady
 Mayan - Chapter 1
 Mean Girls
 Mean Streets
@@ -677,8 +678,8 @@ Project Hail Mary
 Prom Night
 Psycho II
 Pulp Fiction
-Pulp: What Do You Do For An Encore?
 Pulp: What Do You Do for an Encore?
+Pulp: What Do You Do For An Encore?
 Pulse
 Punisher: War Zone
 Pure Scum
@@ -819,8 +820,8 @@ Terminator 2: Judgment Day
 Terrifier
 Terrifier 2
 Terrifier 3
-Terror in the Aisles II (12-Hour Horror Marathon)
 Terror IN THE Aisles II (12-Hour Horror Marathon)
+Terror in the Aisles II (12-Hour Horror Marathon)
 Terror Tuesday: the Texas Chainsaw Massacre Part 2
 Texas Chain Saw Day
 Texas Chainsaw Day
@@ -869,8 +870,8 @@ The Devils
 The Dog Stars
 The Doors
 The Driver
-The End Of Evangelion (Evangelion 30th Movie Fest)
 The End of Evangelion (Evangelion 30th Movie Fest)
+The End Of Evangelion (Evangelion 30th Movie Fest)
 The End of Oak Street
 The Faculty
 The Fast and the Furious
@@ -978,8 +979,8 @@ The Sixty-Year Mission: How Star Trek Changed Television and the World
 The Skin I Live In
 The Social Reckoning
 The Spiral
-The Spongebob Movie: Search for Squarepants
 The SpongeBob Movie: Search for SquarePants
+The Spongebob Movie: Search for Squarepants
 The Stepford Wives
 The Strawberry Film & Panel Discussion
 The Stunt Driver
@@ -1032,8 +1033,8 @@ Tom and Jerry: The Forbidden Compass
 Tomorrow X Together World Tour 'ACT : Tomorrow'
 Tony
 Touch of Evil
-Toxic: A Fairy Tale For Grown-ups
 Toxic: A Fairy Tale for Grown-Ups
+Toxic: A Fairy Tale For Grown-ups
 Toy Story 5
 Traces of Justice
 Trading Places
@@ -1071,8 +1072,8 @@ Werwulf
 Wet Hot American Summer
 Wet Hot American Summer:
 Whalefall
-Wham! 10 Days in China
 Wham! 10 Days In China
+Wham! 10 Days in China
 What Have I Done to Deserve This?
 When Harry Met Sally...
 Where is the Friend's House?
@@ -1082,8 +1083,8 @@ Wild at Heart
 Wild At Heart - Unrated
 Wild Horse Nine
 Wildwood
-Willy Wonka & the Chocolate Factory
 Willy Wonka & The Chocolate Factory
+Willy Wonka & the Chocolate Factory
 Winchester '73
 Women on the Verge of a Nervous Breakdown
 Wto/99
